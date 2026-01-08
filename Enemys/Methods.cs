@@ -53,36 +53,39 @@ namespace Enemys
         //Combat Attack Method
         public void CombatAttack(Player player,Enemy enemy,bool inCombat)
         {
-            Methods methods = new Methods();
             Console.WriteLine($"You swing at the {enemy.name} with all your might");
-            int cal1 = methods.dmgCal(player.Damage, enemy.armor, ((int)enemy.resistance));
+            int cal1 = dmgCal(player.Damage, enemy.armor, ((int)enemy.resistance));
             Console.WriteLine($"You hit the {enemy.name} for {cal1} damage");
             enemy.hp -= cal1;
             if (enemy.hp > 0)
             {
                 Console.WriteLine($"{enemy.name} has {enemy.hp} health remaining");
                 Console.WriteLine($"The {enemy.name} rushes toward you and swings at you");
-                int cal2 = methods.dmgCal(enemy.damage, player.armor, ((int)player.resistance));
+                int cal2 = dmgCal(enemy.damage, player.armor, ((int)player.resistance));
                 Console.WriteLine($"The {enemy.name} hits you for {cal2} damage");
                 player.hp -= cal2;
                 if (player.hp <= 0)
                 {
-                    methods.WriteBad("You have died", true);
+                    WriteBad("You have died", true);
+                    
                 }
                 else
                 {
                     Console.WriteLine($"You have {player.hp} health remaining");
                 }
-            }
-            if (enemy.hp <= 0)
+            }else if(enemy.hp <= 0)
             {
                 player.money += enemy.dropMoney;
                 player.experience += enemy.exp;
-                methods.WriteBad($"-{enemy.name} Has died-", false);
+                WriteBad($"-{enemy.name} Has died-", false);
                 Console.WriteLine($"{enemy.name} has dropped {enemy.dropMoney} Crystal");
                 Console.WriteLine($"{enemy.name} has gained {enemy.exp} Experience");
                 player.LvlUp();
                 inCombat = false;
+                if (!inCombat)
+                {
+                    Intro.display(player);
+                }
             }
         }
         //Run Away Method
