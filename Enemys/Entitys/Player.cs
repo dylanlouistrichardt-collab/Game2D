@@ -30,7 +30,7 @@ namespace Enemys
         public int expNeed = 100;
         public int maxBag = 20;
         public int bag = 0;
-        //Constructer for default states
+        //Constructer for default state
         public Player(string _name) //basic states
         {
             name = _name;
@@ -66,10 +66,9 @@ namespace Enemys
         //Level up method
         public void LvlUp()
         {   
-            Methods methods = new Methods();
             if( experience > expNeed)
             {
-                methods.WriteBad(" *You have leveled up*",false);
+                Methods.WriteBad(" *You have leveled up*",false);
                 lvl++;
                 expNeed = 100 * lvl;
                 MaxHp += 5;
@@ -80,7 +79,6 @@ namespace Enemys
         //Player inventory
         public void inventory(Player player,Enemy enemy)
         {
-            Methods methods = new Methods();
             while (true)
             {
                 Console.WriteLine("      <+>Inventory<+>     ");
@@ -138,11 +136,11 @@ namespace Enemys
                     }
                     else if(ans2 == "2")
                     {
-                        methods.UsePotion(player,"Health potion",ref player.hp);
+                        Methods.UsePotion(player,"Health potion",ref player.hp);
                     }
                     else if(ans2 == "3")
                     {
-                        methods.UsePotion(player,"Mana potion",ref player.mana);
+                        Methods.UsePotion(player,"Mana potion",ref player.mana);
                     }
                     else
                     {
@@ -208,8 +206,9 @@ namespace Enemys
         public int price;
         public int durability;
         public int UpgradeCost;
+        public ElementalType Element;
         //Constructor for weapon
-        public Weapon(string _name, int _dmg, int _price, int _durability, int _upgradeCost)
+        public Weapon(string _name, int _dmg, int _price, int _durability, int _upgradeCost, ElementalType _Element)
         {
             name = _name;
             dmg = _dmg;
@@ -236,5 +235,14 @@ namespace Enemys
             durability = _durability;
             UpgradeCost = _upgradeCost;
         }
+    }
+
+    public enum ElementalType
+    {
+        none,
+        Fire,
+        water,
+        Earth,
+        Electric
     }
 }

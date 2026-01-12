@@ -11,8 +11,7 @@ namespace game
     {
         static void Main(string[] args)
         {
-            Intro intro = new Intro();
-            intro.intro();
+            Intro.intro();
         }
     }
 }

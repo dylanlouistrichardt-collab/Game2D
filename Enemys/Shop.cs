@@ -87,9 +87,9 @@ namespace Enemys
             {
                 List<Weapon> weapons = new List<Weapon>()
                 {
-                    new Weapon("Wooden Stick", 2, 25, 50, 100),
-                    new Weapon("Rusty Sword", 3, 100, 100, 200),
-                    new Weapon("Iron Sword", 5, 250, 200, 400)
+                    new Weapon("Wooden Stick", 2, 25, 50, 100,ElementalType.none),
+                    new Weapon("Rusty Sword", 3, 100, 100, 200,ElementalType.none),
+                    new Weapon("Iron Sword", 5, 250, 200, 400, ElementalType.none)
 
                 };
                 Console.WriteLine("+-----------------------------------+");
@@ -285,11 +285,11 @@ namespace Enemys
                 }
                 if(SelectedWeapon != null)
                 {
-                    methods.UpgradeWeapon(player, SelectedWeapon);
+                    Methods.UpgradeWeapon(player, SelectedWeapon);
                 }
                 else if (SelectedArmor != null)
                 {
-                    methods.UpgradeArmor(player, SelectedArmor);
+                    Methods.UpgradeArmor(player, SelectedArmor);
                 }
                 else
                 {

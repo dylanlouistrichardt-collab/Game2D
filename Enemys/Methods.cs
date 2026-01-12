@@ -10,13 +10,13 @@ namespace Enemys
     class Methods
     {
         //Damage calculator
-        public int dmgCal(int _dmg,int _armor,int _res)
+        public static int dmgCal(int _dmg,int _armor,int _res)
         {
             int CalDmg = (_dmg - _armor) - _res;  
             return CalDmg;
         }
         // Using potion method
-        public void UsePotion(Player player, string PotionName, ref int stat)
+        public static void UsePotion(Player player, string PotionName, ref int stat)
         {
             var potion = player.PlayerPotions.FirstOrDefault(w => w.name == PotionName);
 
@@ -35,7 +35,7 @@ namespace Enemys
             Console.WriteLine($"You have use a {PotionName}.");
         }
         //method to make reading a bit easier
-        public void WriteBad(string sent,bool bad)
+        public static void WriteBad(string sent,bool bad)
         {
             if (bad)
             {
@@ -51,7 +51,7 @@ namespace Enemys
             }
         }
         //Combat Attack Method
-        public void CombatAttack(Player player,Enemy enemy,bool inCombat)
+        public static void CombatAttack(Player player,Enemy enemy,bool inCombat)
         {
             Console.WriteLine($"You swing at the {enemy.name} with all your might");
             int cal1 = dmgCal(player.Damage, enemy.armor, ((int)enemy.resistance));
@@ -67,7 +67,7 @@ namespace Enemys
                 if (player.hp <= 0)
                 {
                     WriteBad("You have died", true);
-                    
+                    Intro.intro();
                 }
                 else
                 {
@@ -89,7 +89,7 @@ namespace Enemys
             }
         }
         //Run Away Method
-        public void RunAway(Player player, Enemy enemy)
+        public static void RunAway(Player player, Enemy enemy)
         {
             if (player.speed > enemy.speed)
             {
@@ -102,7 +102,7 @@ namespace Enemys
             }
         }
         //Withdraw and deposit
-        public void Deposit(Player player,ref int BankMoney, bool deposit)
+        public static void Deposit(Player player,ref int BankMoney, bool deposit)
         {
             if (deposit)
             {
@@ -136,7 +136,7 @@ namespace Enemys
             }
         }
         //Upgrade weapon method
-        public void UpgradeWeapon(Player player,Weapon weapon)
+        public static void UpgradeWeapon(Player player,Weapon weapon)
         {
             if(player.money >= weapon.UpgradeCost)
             {
@@ -153,7 +153,7 @@ namespace Enemys
             }
         }
         //Upgrade armor method
-        public void UpgradeArmor(Player player,Armor armor)
+        public static void UpgradeArmor(Player player,Armor armor)
         {
             player.money -= armor.UpgradeCost;
             armor.def += 2;

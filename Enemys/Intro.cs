@@ -10,10 +10,8 @@ namespace Enemys
 {
     class Intro
     {
-        public static Random rnn = new Random(); //Randomizer
-        public static Methods Methods = new Methods(); //Methods access
         //Intro
-        public void intro()
+        public static void intro()
         {
             while (true)
             {
