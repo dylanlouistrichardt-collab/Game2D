@@ -31,7 +31,8 @@ namespace Enemys
                     Console.WriteLine($" Welcome, {name}");
                     Console.WriteLine("+================+");
                     Player player = new Player(name);
-                    display(player);
+                    Enemy enemy = null;
+                    display(player, enemy);
                 }
                 else if (ans.ToLower() == "no")
                 {
@@ -46,41 +47,40 @@ namespace Enemys
             }
         }
         //Display Ui
-        public static void display(Player _player)
+        public static void display(Player _player, Enemy enemy)
         {
             Console.WriteLine("+====================================+");
             Console.WriteLine("|(1) States                          |");
             Console.WriteLine("|(2) Bank                            |");
             Console.WriteLine("|(3) Shop                            |");
             Console.WriteLine("|(4) Inventory                       |");
-            Console.WriteLine("|(5) Combat                          |");
+            Console.WriteLine("|(5) Explore                         |");
             Console.WriteLine("+====================================+");
             string ans = Console.ReadLine();
             Console.Clear();
-            Enemy enemy1 = null;
             switch (ans)
             {
                 case "1":
-                    statDisplay(_player);
+                    statDisplay(_player, enemy);
                     break;
                 case "2":
-                    Money(_player);
+                    Money(_player, enemy);
                     break;
                 case "3":
-                    Shop.shop(_player);
+                    Shop.shop(_player, enemy);
                     break;
                 case "4":
-                    _player.inventory(_player,enemy1);
+                    _player.inventory(_player,enemy);
                     break;
                 case "5":
                     Methods.WriteBad("-Enemy encountered-",true);
-                    enemy1 = Encounters.EncounterBasic();
-                    Combat(_player, enemy1);
+                    enemy = Encounters.EncounterBasic();
+                    Combat(_player, enemy);
                     break;
             }
         }
         //Status Display
-        public static void statDisplay(Player _player)
+        public static void statDisplay(Player _player, Enemy enemy)
         {
             while (true) 
             {
@@ -90,7 +90,7 @@ namespace Enemys
                 Console.Clear();
                 if (ans == "1")
                 {
-                    display(_player);
+                    display(_player, enemy);
                 }
                 else
                 {
@@ -99,7 +99,7 @@ namespace Enemys
             }            
         }
         //Bank to store money
-        public static void Money(Player player)
+        public static void Money(Player player, Enemy enemy)
         {
             int BankMoney = 0;
             while (true) 
@@ -115,7 +115,7 @@ namespace Enemys
                 Console.Clear();
                 if (ans == "1")
                 {
-                    display(player);
+                    display(player, enemy);
                 }
                 else if(ans.ToLower() == "d")
                 {
@@ -141,13 +141,12 @@ namespace Enemys
             Console.WriteLine($"|3. Show Inventory |");
             Console.WriteLine($"+==================+==============================+");
             Console.WriteLine($" {enemy.name}");
-            Console.WriteLine($" Health: {enemy.hp}");
-            Console.WriteLine($" Defense: {enemy.armor}");
+            Console.WriteLine($" {enemy.name} Health: {enemy.hp}");
+            Console.WriteLine($" {enemy.name} Defense: {enemy.armor}");
         }
         //Combat generator
         public static void Combat(Player player,Enemy enemy)
         {
-            Methods cal = new Methods();
             bool inCombat = true;
             Console.WriteLine($" You are in combat with {enemy.name}");
             while (inCombat)
@@ -168,7 +167,7 @@ namespace Enemys
                         break;
                 }
             }
-            display(player);
+            display(player, enemy);
         }
     }
 }

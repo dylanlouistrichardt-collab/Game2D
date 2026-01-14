@@ -13,7 +13,7 @@ namespace Enemys
     {
         static Methods methods = new Methods();
         //Main shop
-        public static void shop(Player player)
+        public static void shop(Player player, Enemy enemy)
         {
             Console.WriteLine("Welcome fellow Travelers, to my humble abo.");
             Console.WriteLine("We sell Weapons, armor and potions all.\n");
@@ -27,19 +27,19 @@ namespace Enemys
                 Console.Clear();
                 if (ans == "1")
                 {
-                    Intro.display(player);
+                    Intro.display(player, enemy);
                 }
                 else if (ans.ToLower() == "b" || ans.ToLower() == "buy")
                 {
-                    Buy(player);
+                    Buy(player, enemy);
                 }
                 else if (ans.ToLower() == "s" || ans.ToLower() == "sell")
                 {
-                    Sell(player);
+                    Sell(player, enemy);
                 }
                 else if (ans.ToLower() == "u" || ans.ToLower() == "upgrade")
                 {
-                    Upgrade(player);
+                    Upgrade(player, enemy);
                 }
                 else
                 {
@@ -48,7 +48,7 @@ namespace Enemys
             }
         }
         //Ui for Buying
-        public static void Buy(Player player)
+        public static void Buy(Player player, Enemy enemy)
         {
             while (true)
             {
@@ -60,19 +60,19 @@ namespace Enemys
                 Console.Clear();
                 if (ans == "1")
                 {
-                    shop(player);
+                    shop(player, enemy);
                 }
                 else if (ans.ToLower() == "w" || ans.ToLower() == "weapons")
                 {
-                    buyWeapons(player);
+                    buyWeapons(player, enemy);
                 }
                 else if (ans.ToLower() == "p" || ans.ToLower() == "potions")
                 {
-                    buyPotions(player);
+                    buyPotions(player, enemy);
                 }
                 else if (ans.ToLower() == "a" || ans.ToLower() == "armor")
                 {
-                    buyArmor(player);
+                    buyArmor(player, enemy);
                 }
                 else
                 {
@@ -81,7 +81,7 @@ namespace Enemys
             }
         }
         //Buy weapon method
-        public static void buyWeapons(Player _player)
+        public static void buyWeapons(Player _player, Enemy enemy)
         {
             while (true)
             {
@@ -100,7 +100,7 @@ namespace Enemys
                 Console.Clear();
                 if (ans == "1")
                 {
-                    shop(_player);
+                    shop(_player,enemy);
                 }
 
                 Weapon selectWeapon = weapons.FirstOrDefault(w => w.name.Equals(ans, StringComparison.OrdinalIgnoreCase));
@@ -127,7 +127,7 @@ namespace Enemys
             }
         }
         //Buy potion method
-        public static void buyPotions(Player _player)
+        public static void buyPotions(Player _player,Enemy enemy)
         {
             while (true)
             {
@@ -144,7 +144,7 @@ namespace Enemys
                 Console.Clear();
                 if (ans == "1")
                 {
-                    shop(_player);
+                    shop(_player,enemy);
                 }
                 Potion selectedPotion = potions.FirstOrDefault(w => w.name.Equals(ans, StringComparison.OrdinalIgnoreCase));
                 if (selectedPotion != null)
@@ -169,7 +169,7 @@ namespace Enemys
             }
         }
         //Buy armor method
-        public static void buyArmor(Player _player)
+        public static void buyArmor(Player _player,Enemy enemy)
         {
             while (true)
             {
@@ -186,7 +186,7 @@ namespace Enemys
                 Console.Clear();
                 if (ans == "1")
                 {
-                    shop(_player);
+                    shop(_player, enemy);
                 }
                 Armor selectedArmor = armors.FirstOrDefault(w => w.name.Equals(ans, StringComparison.OrdinalIgnoreCase));
                 if (selectedArmor != null)
@@ -211,7 +211,7 @@ namespace Enemys
             }
         }
         //Selling method
-        public static void Sell(Player player)
+        public static void Sell(Player player,Enemy enemy)
         {
             while (true)
             {
@@ -236,7 +236,7 @@ namespace Enemys
                 Console.Clear();
                 if (ans == "1")
                 {
-                    shop(player);
+                    shop(player,enemy);
                     break;
                 }
                 if (SelectedWeapon != null)
@@ -263,7 +263,7 @@ namespace Enemys
             }
         }
         //Upgrading
-        public static void Upgrade(Player player)
+        public static void Upgrade(Player player,Enemy enemy)
         {
             while (true)
             {
@@ -281,7 +281,7 @@ namespace Enemys
                 var SelectedArmor = player.PlayerArmor.Find(w => w.name.Equals(ans, StringComparison.OrdinalIgnoreCase));
                 if(ans == "1")
                 {
-                    shop(player);
+                    shop(player, enemy);
                 }
                 if(SelectedWeapon != null)
                 {

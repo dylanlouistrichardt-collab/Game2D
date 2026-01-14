@@ -118,7 +118,7 @@ namespace Enemys
                     }
                     else
                     {
-                        Intro.display(player);
+                        Intro.display(player, enemy);
                     }
                     break;
                 }
@@ -167,8 +167,9 @@ namespace Enemys
         public float resistance;
         public int dropMoney;
         public int exp;
+        public Class role;
         //Constructor of enemy
-        public Enemy(string _name, int _hp, float _speed, int _damage, int _armor, float _resistance,int _dropMoney, int _exp)
+        public Enemy(string _name, int _hp, float _speed, int _damage, int _armor, float _resistance,int _dropMoney, int _exp, Class role)
         {
             name = _name;
             hp = _hp;
@@ -178,6 +179,7 @@ namespace Enemys
             resistance = _resistance;
             dropMoney = _dropMoney;
             exp = _exp;
+            this.role = role;
         }
     }
     //Potion class
@@ -244,5 +246,14 @@ namespace Enemys
         water,
         Earth,
         Electric
+    }
+
+    public enum Class
+    {
+        Range,
+        Warrior,
+        Tank,
+        Mage,
+        Boss
     }
 }

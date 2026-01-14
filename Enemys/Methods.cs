@@ -60,7 +60,21 @@ namespace Enemys
             if (enemy.hp > 0)
             {
                 Console.WriteLine($"{enemy.name} has {enemy.hp} health remaining");
-                Console.WriteLine($"The {enemy.name} rushes toward you and swings at you");
+                switch (enemy.role)
+                {
+                    case Class.Warrior:
+                        Console.WriteLine($"The {enemy.name} rushes toward you and swings at you");
+                        break;
+                    case Class.Range:
+                        Console.WriteLine($"The {enemy.name} pulls bow and shots at you");
+                        break;
+                    case Class.Mage:
+                        Console.WriteLine($"The {enemy.name} cast a spell and fires at you");
+                        break;
+                    case Class.Tank:
+                        Console.WriteLine($"The {enemy.name} with heavy steps, swings at you with his club");
+                        break;
+                }
                 int cal2 = dmgCal(enemy.damage, player.armor, ((int)player.resistance));
                 Console.WriteLine($"The {enemy.name} hits you for {cal2} damage");
                 player.hp -= cal2;
@@ -75,6 +89,7 @@ namespace Enemys
                 }
             }else if(enemy.hp <= 0)
             {
+                enemy = null;
                 player.money += enemy.dropMoney;
                 player.experience += enemy.exp;
                 WriteBad($"-{enemy.name} Has died-", false);
@@ -84,7 +99,7 @@ namespace Enemys
                 inCombat = false;
                 if (!inCombat)
                 {
-                    Intro.display(player);
+                    Intro.display(player, enemy);
                 }
             }
         }
@@ -94,7 +109,7 @@ namespace Enemys
             if (player.speed > enemy.speed)
             {
                 Console.WriteLine("You grab all your possessions and get the hell out of there");
-                Intro.display(player);
+                Intro.display(player, enemy);
             }
             else
             {
