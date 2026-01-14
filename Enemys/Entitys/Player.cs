@@ -164,22 +164,24 @@ namespace Enemys
         public float speed;
         public int damage;
         public int armor;
-        public float resistance;
+        public ElementalType ElementalResistance;
         public int dropMoney;
         public int exp;
         public Class role;
+        public Weapon DropWeapon;
         //Constructor of enemy
-        public Enemy(string _name, int _hp, float _speed, int _damage, int _armor, float _resistance,int _dropMoney, int _exp, Class role)
+        public Enemy(string _name, int _hp, float _speed, int _damage, int _armor, ElementalType _ElementalResistance, int _dropMoney, int _exp, Class role, Weapon dropWeapon)
         {
             name = _name;
             hp = _hp;
             speed = _speed;
             damage = _damage;
             armor = _armor;
-            resistance = _resistance;
+            this.ElementalResistance = _ElementalResistance;
             dropMoney = _dropMoney;
             exp = _exp;
             this.role = role;
+            this.DropWeapon = dropWeapon;
         }
     }
     //Potion class
@@ -198,6 +200,16 @@ namespace Enemys
             manaGain = _manaGain;
             price = _price;
         }
+
+        public static List<Potion> GetPotions()
+        {
+            List<Potion> potions = new List<Potion>()
+            {
+                new Potion("Health potion",10,0,50),
+                new Potion("Mana potion",0,10,50)
+            };
+            return potions;
+        }
     }
     //Weapon class
     public class Weapon
@@ -210,13 +222,25 @@ namespace Enemys
         public int UpgradeCost;
         public ElementalType Element;
         //Constructor for weapon
-        public Weapon(string _name, int _dmg, int _price, int _durability, int _upgradeCost, ElementalType _Element)
+        public Weapon(string _name, int _dmg, int _price, int _durability, int _upgradeCost, ElementalType _Elemen)
         {
             name = _name;
             dmg = _dmg;
             price = _price;
             durability = _durability;
             UpgradeCost = _upgradeCost;
+
+        }
+
+        public static List<Weapon> GetWeapon()
+        {
+            List<Weapon> weapons = new List<Weapon>()
+            {
+            new Weapon("Wooden Stick", 2, 25, 50, 100,ElementalType.none),
+            new Weapon("Rusty Sword", 3, 100, 100, 200,ElementalType.none),
+            new Weapon("Iron Sword", 5, 250, 200, 400, ElementalType.none)
+            };
+            return weapons;
         }
     }
     //Armor class
@@ -236,6 +260,16 @@ namespace Enemys
             price = _price;
             durability = _durability;
             UpgradeCost = _upgradeCost;
+        }
+
+        public static List<Armor> GetArmors()
+        {
+            List<Armor> armors = new List<Armor>
+            {
+                new Armor("Leather armor",2,50,10,100),
+                new Armor("Iron armor",5,125,25,250)
+            };
+            return armors;
         }
     }
 

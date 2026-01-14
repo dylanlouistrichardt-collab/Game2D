@@ -54,7 +54,7 @@ namespace Enemys
         public static void CombatAttack(Player player,Enemy enemy,bool inCombat)
         {
             Console.WriteLine($"You swing at the {enemy.name} with all your might");
-            int cal1 = dmgCal(player.Damage, enemy.armor, ((int)enemy.resistance));
+            int cal1 = dmgCal(player.Damage, enemy.armor, ((int)enemy.ElementalResistance));
             Console.WriteLine($"You hit the {enemy.name} for {cal1} damage");
             enemy.hp -= cal1;
             if (enemy.hp > 0)
@@ -89,18 +89,22 @@ namespace Enemys
                 }
             }else if(enemy.hp <= 0)
             {
-                enemy = null;
+                
+                player.PlayerWeapons.Add(enemy.DropWeapon);
                 player.money += enemy.dropMoney;
                 player.experience += enemy.exp;
                 WriteBad($"-{enemy.name} Has died-", false);
+                Console.WriteLine($"{enemy.name} has dropped {enemy.DropWeapon.name}");
                 Console.WriteLine($"{enemy.name} has dropped {enemy.dropMoney} Crystal");
                 Console.WriteLine($"{enemy.name} has gained {enemy.exp} Experience");
                 player.LvlUp();
+                enemy = null;
                 inCombat = false;
                 if (!inCombat)
                 {
                     Intro.display(player, enemy);
                 }
+
             }
         }
         //Run Away Method

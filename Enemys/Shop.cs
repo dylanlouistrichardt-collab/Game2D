@@ -11,7 +11,6 @@ namespace Enemys
 {
     class Shop
     {
-        static Methods methods = new Methods();
         //Main shop
         public static void shop(Player player, Enemy enemy)
         {
@@ -85,13 +84,7 @@ namespace Enemys
         {
             while (true)
             {
-                List<Weapon> weapons = new List<Weapon>()
-                {
-                    new Weapon("Wooden Stick", 2, 25, 50, 100,ElementalType.none),
-                    new Weapon("Rusty Sword", 3, 100, 100, 200,ElementalType.none),
-                    new Weapon("Iron Sword", 5, 250, 200, 400, ElementalType.none)
-
-                };
+                List<Weapon> weapons = Weapon.GetWeapon();
                 Console.WriteLine("+-----------------------------------+");
                 DisplayWeapons(weapons);
                 Console.WriteLine("+-----------------------------------+");
@@ -118,7 +111,6 @@ namespace Enemys
                     {
                         Console.WriteLine($"You do not have enough money to purchase {selectWeapon.name}.");
                     }
-
                 }
                 else
                 {
@@ -131,11 +123,7 @@ namespace Enemys
         {
             while (true)
             {
-                List<Potion> potions = new List<Potion>()
-                {
-                    new Potion("Health potion",10,0,50),
-                    new Potion("Mana potion",0,10,50)
-                };
+                List<Potion> potions = Potion.GetPotions();
                 Console.WriteLine("+-----------------------------------+");
                 DisplayPotions(potions);
                 Console.WriteLine("+-----------------------------------+");
@@ -173,11 +161,7 @@ namespace Enemys
         {
             while (true)
             {
-                List<Armor> armors = new List<Armor>
-                {
-                    new Armor("Leather armor",2,50,10,100),
-                    new Armor("Iron armor",5,125,25,250)
-                };
+                List<Armor> armors = Armor.GetArmors();
                 Console.WriteLine("+-----------------------------------+");
                 DisplayArmor(armors);
                 Console.WriteLine("+-----------------------------------+");
